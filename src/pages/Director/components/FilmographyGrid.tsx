@@ -1,5 +1,7 @@
 import { FC, useMemo } from "react";
 import { m } from "framer-motion";
+import { TbMovie } from "react-icons/tb";
+import { MdOutlineLiveTv } from "react-icons/md";
 
 import { MovieCard } from "@/common";
 import { useMotion } from "@/hooks/useMotion";
@@ -65,7 +67,14 @@ const FilmographyGrid: FC<FilmographyGridProps> = ({ crew, sortMode }) => {
       className="grid grid-cols-[repeat(auto-fill,170px)] justify-center gap-x-4 gap-y-6"
     >
       {films.map((film) => (
-        <m.div key={`${film.media_type}-${film.id}`} variants={fadeDown}>
+        <m.div key={`${film.media_type}-${film.id}`} variants={fadeDown} className="relative">
+          <div className="absolute top-1.5 left-1.5 z-10 flex items-center gap-0.5 rounded-md bg-black/60 px-1.5 py-0.5 text-white text-xs backdrop-blur-sm">
+            {film.media_type === "tv" ? (
+              <MdOutlineLiveTv size={14} />
+            ) : (
+              <TbMovie size={14} />
+            )}
+          </div>
           <MovieCard
             movie={{
               id: String(film.id),
