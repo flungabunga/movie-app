@@ -39,7 +39,22 @@ export const tmdbApi = createApi({
       query: ({ category, id }: { category: string; id: number }) =>
         `${category}/${id}?append_to_response=videos,credits&api_key=${API_KEY}`,
     }),
+
+    getDirector: builder.query({
+      query: (id: number) =>
+        `person/${id}?append_to_response=combined_credits&api_key=${API_KEY}`,
+    }),
+
+    searchDirectors: builder.query({
+      query: ({ query, page = 1 }: { query: string; page?: number }) =>
+        `search/person?api_key=${API_KEY}&query=${query}&page=${page}`,
+    }),
   }),
 });
 
-export const { useGetShowsQuery, useGetShowQuery } = tmdbApi;
+export const {
+  useGetShowsQuery,
+  useGetShowQuery,
+  useGetDirectorQuery,
+  useSearchDirectorsQuery,
+} = tmdbApi;

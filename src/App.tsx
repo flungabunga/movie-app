@@ -21,6 +21,8 @@ import {
 } from "./utils/config";
 
 const Catalog = lazy(() => import("./pages/Catalog"));
+const Director = lazy(() => import("./pages/Director"));
+const Directors = lazy(() => import("./pages/Directors"));
 const Home = lazy(() => import("./pages/Home"));
 const Detail = lazy(() => import("./pages/Detail"));
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -42,6 +44,8 @@ const App = () => {
           <Suspense fallback={<Loader />}>
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/directors" element={<Directors />} />
+              <Route path="/director/:id" element={<Director />} />
               <Route path="/:category/:id" element={<Detail />} />
               <Route path="/:category" element={<Catalog />} />
               <Route path="*" element={<NotFound />} />

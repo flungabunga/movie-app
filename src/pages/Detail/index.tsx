@@ -3,7 +3,7 @@ import { m } from "framer-motion";
 import { useParams } from "react-router-dom";
 
 import { Poster, Loader, Error, Section } from "@/common";
-import { Casts, Videos, Genre } from "./components";
+import { Casts, DirectorCredit, Videos, Genre } from "./components";
 
 import { useGetShowQuery } from "@/services/TMDB";
 import { useMotion } from "@/hooks/useMotion";
@@ -90,6 +90,8 @@ const Detail = () => {
                 return <Genre key={genre.id} name={genre.name} />;
               })}
             </m.ul>
+
+            <DirectorCredit crew={credits?.crew || []} />
 
             <m.p variants={fadeDown} className={`${paragraph} will-change-transform motion-reduce:transform-none`}>
               <span>
